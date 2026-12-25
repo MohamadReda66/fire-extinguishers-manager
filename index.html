@@ -35,8 +35,10 @@
 
 <nav class="tabs" id="tabs" aria-label="أقسام النظام">
   <button class="tab active" data-view="dashboard" type="button">لوحة التحكم</button>
+  <button class="tab" data-view="ledger" type="button">الداخل والخارج</button>
   <button class="tab" data-view="customers" type="button">العملاء</button>
   <button class="tab" data-view="orders" type="button">الطلبات</button>
+  <button class="tab" data-view="units" type="button">الطفايات</button>
   <button class="tab" data-view="maintenance" type="button">الصيانة</button>
   <button class="tab" data-view="expenses" type="button">المصروفات</button>
 </nav>
@@ -60,6 +62,27 @@
         <div id="dash-orders" class="list"></div>
       </div>
     </div>
+  </section>
+
+  <!-- الداخل والخارج -->
+  <section class="view" id="view-ledger">
+    <div class="cash-today" id="ledger-today"></div>
+    <div class="toolbar">
+      <div class="seg" id="ledger-range" role="group" aria-label="الفترة">
+        <button class="seg-btn" data-range="week" type="button">الأسبوع ده</button>
+        <button class="seg-btn active" data-range="month" type="button">الشهر ده</button>
+        <button class="seg-btn" data-range="custom" type="button">مخصص</button>
+      </div>
+      <button class="btn primary" id="btn-add-entry" type="button">+ حركة جديدة</button>
+    </div>
+    <div class="toolbar custom-range" id="ledger-custom" hidden>
+      <span class="muted small">من</span>
+      <input type="date" id="ledger-from" aria-label="من تاريخ" />
+      <span class="muted small">إلى</span>
+      <input type="date" id="ledger-to" aria-label="إلى تاريخ" />
+    </div>
+    <div class="card ledger-summary" id="ledger-summary"></div>
+    <div class="ledger-days" id="ledger-days"></div>
   </section>
 
   <!-- العملاء -->
@@ -103,10 +126,30 @@
       </table>
       <p class="empty" hidden>مفيش طلبات.</p>
     </div>
+    <p class="muted small">أي دفعة بتتسجل من زر «دفعة» في الطلب بتظهر تلقائي كـ«داخل» في قسم الداخل والخارج، والمتبقي هنا بيتحدّث معاها.</p>
   </section>
 
-  <!-- الصيانة -->
-  <section class="view" id="view-maintenance">
+  <!-- الطفايات -->
+  <section class="view" id="view-units">
+    <div class="kpis" id="units-totals"></div>
+    <div class="toolbar">
+      <input type="search" id="unit-search" placeholder="ابحث بالسيريال أو العميل أو النوع" aria-label="بحث الطفايات" />
+      <button class="btn primary" id="btn-add-unit" type="button">+ طفاية جديدة</button>
+    </div>
+    <div class="toolbar">
+      <div class="seg" id="unit-filter" role="group" aria-label="حالة الطفاية">
+        <button class="seg-btn active" data-status="all" type="button">الكل</button>
+        <button class="seg-btn" data-status="in" type="button">في المخزن</button>
+        <button class="seg-btn" data-status="service" type="button">في الصيانة</button>
+        <button class="seg-btn" data-status="out" type="button">خرجت</button>
+      </div>
+      <span class="muted small" id="units-hint"></span>
+    </div>
+    <div id="units-list" class="units-list"></div>
+    <p class="muted small">شراء الطفاية ومصروفاتها بيتسجلوا «خارج» في يومهم، وبيعها بيتسجل «داخل» في يوم الخروج. لو الطفاية متسجلة جوه طلب، الفلوس بتتسجل من دفعات الطلب عشان متتحسبش مرتين.</p>
+  </section>
+
+  <!-- الصيانة -->  <section class="view" id="view-maintenance">
     <div class="toolbar">
       <span class="muted small" id="maintenance-hint"></span>
       <button class="btn primary" id="btn-add-maintenance" type="button">+ صيانة جديدة</button>
@@ -141,6 +184,7 @@
       </table>
       <p class="empty" hidden>مفيش مصروفات مسجلة.</p>
     </div>
+    <p class="muted small">كل مصروف هنا بيتسجل تلقائي كـ«خارج» في قسم الداخل والخارج بنفس التاريخ، ومش بيتحسب مرتين.</p>
   </section>
 
 </main>

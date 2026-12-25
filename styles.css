@@ -132,7 +132,6 @@ main {
   margin-bottom: 14px;
 }
 @media (min-width: 640px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
-.kpi:last-child { grid-column: span 2; }
 .kpi {
   background: var(--card);
   border: 1px solid var(--line);
@@ -156,6 +155,7 @@ main {
   margin-bottom: 12px;
   flex-wrap: wrap;
 }
+.toolbar[hidden] { display: none; }
 .toolbar > input[type="search"], .toolbar > select {
   flex: 1 1 200px;
   min-width: 0;
@@ -363,6 +363,7 @@ tbody a:hover { text-decoration-color: var(--red); }
   .brand h1 { font-size: .95rem; }
   .toolbar > .btn { width: 100%; }
   .toolbar > .btn { margin-inline-start: 0; }
+  .tab { padding: 7px 11px; font-size: .84rem; }
   .field-row { grid-template-columns: 1fr; }
 
   /* الجداول تتحول لكروت */
@@ -397,4 +398,155 @@ tbody a:hover { text-decoration-color: var(--red); }
   tbody td[data-label=""]::before { content: none; }
   .row-actions { justify-content: flex-start; }
   .modal-box { max-width: none; }
+}
+
+/* ---------- الداخل والخارج ---------- */
+.cash-today {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.cash-today .kpi { padding: 11px 12px; }
+.cash-today .kpi .value { font-size: 1.12rem; }
+
+.seg { display: flex; gap: 6px; flex-wrap: wrap; flex: 1 1 auto; }
+.seg-btn {
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  cursor: pointer;
+}
+.seg-btn:hover { color: var(--ink); }
+.seg-btn.active { background: #fdeceb; border-color: #f3d6d3; color: var(--red); }
+
+.custom-range { gap: 8px; align-items: center; }
+.custom-range input[type="date"] { width: auto; flex: 0 0 auto; }
+
+.ledger-summary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+}
+.ledger-summary .sum-item { display: flex; flex-direction: column; }
+.ledger-summary .label { font-size: .74rem; color: var(--muted); }
+.ledger-summary .val { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ledger-summary .val.in, .ledger-summary .val.good { color: var(--green); }
+.ledger-summary .val.out, .ledger-summary .val.bad { color: var(--red); }
+.ledger-summary .sum-note { margin-inline-start: auto; }
+
+.ledger-days { display: flex; flex-direction: column; gap: 10px; }
+.day {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.day > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  list-style: none;
+}
+.day > summary::-webkit-details-marker { display: none; }
+.day-date { font-weight: 700; font-size: .92rem; }
+.day-net { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.day-net.good { color: var(--green); }
+.day-net.bad { color: var(--red); }
+.day-body { border-top: 1px solid var(--line); padding: 2px 14px 8px; }
+
+.entry {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f1efec;
+  flex-wrap: wrap;
+}
+.entry:last-child { border-bottom: 0; }
+.entry-main { min-width: 0; flex: 1 1 150px; }
+.entry-desc { font-size: .9rem; font-weight: 600; }
+.entry-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 3px; }
+.entry-amount { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.entry-amount.in { color: var(--green); }
+.entry-amount.out { color: var(--red); }
+.entry .row-actions { width: 100%; }
+@media (min-width: 720px) { .entry .row-actions { width: auto; } }
+
+.badge.in { background: #e9f7ef; color: var(--green); }
+.badge.out { background: #fdeceb; color: var(--red); }
+
+/* ---------- الطفايات ---------- */
+.units-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.unit-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 12px 14px;
+}
+.unit-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.unit-serial { font-weight: 700; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.unit-type { font-size: .82rem; color: var(--muted); }
+.unit-money { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; text-align: end; }
+.unit-profit { font-weight: 700; font-variant-numeric: tabular-nums; }
+.unit-profit.good { color: var(--green); }
+.unit-profit.bad { color: var(--red); }
+
+.unit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 12px;
+  margin: 0 0 10px;
+}
+@media (min-width: 720px) { .unit-grid { grid-template-columns: repeat(4, 1fr); } }
+.unit-grid div { display: flex; flex-direction: column; }
+.unit-grid dt { font-size: .72rem; color: var(--muted); }
+.unit-grid dd { margin: 0; font-size: .85rem; font-weight: 600; }
+
+.unit-exp { border-top: 1px solid var(--line); padding-top: 8px; margin-bottom: 8px; }
+.unit-exp > summary {
+  cursor: pointer;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--muted);
+  list-style: none;
+}
+.unit-exp > summary::-webkit-details-marker { display: none; }
+.unit-exp-body { padding-top: 2px; }
+
+.unit-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+@media (max-width: 720px) {
+  .cash-today .kpi { padding: 9px 10px; }
+  .cash-today .kpi .value { font-size: .95rem; }
+  .cash-today .kpi .label { font-size: .7rem; }
+  .ledger-summary { gap: 12px; }
+  .ledger-summary .sum-note { margin-inline-start: 0; width: 100%; }
+  .unit-head { flex-direction: row; }
+  .unit-grid { grid-template-columns: repeat(2, 1fr); }
 }
