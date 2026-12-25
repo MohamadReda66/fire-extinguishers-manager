@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#b3261e" />
+<title>إدارة مكتب طفايات الحريق</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="7" y="8.5" width="10" height="12" rx="2.5" />
+        <path d="M10.5 8.5V6h3v2.5" />
+        <path d="M13.5 6V4.3" />
+        <path d="M11.2 4.3h4.6" />
+        <path d="M7 12.5h2.2" />
+        <path d="M17 11.8c1.7.6 2.5 1.9 2.5 3.6" />
+        <path d="M9 17h6" stroke-width="1.2" opacity=".55" />
+      </svg>
+    </span>
+    <div>
+      <h1>مكتب طفايات الحريق</h1>
+      <p class="muted small">نظام إدارة الطلبات والصيانة والعملاء</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn ghost" id="btn-backup" type="button">نسخة احتياطية</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="أقسام النظام">
+  <button class="tab active" data-view="dashboard" type="button">لوحة التحكم</button>
+  <button class="tab" data-view="customers" type="button">العملاء</button>
+  <button class="tab" data-view="orders" type="button">الطلبات</button>
+  <button class="tab" data-view="maintenance" type="button">الصيانة</button>
+  <button class="tab" data-view="expenses" type="button">المصروفات</button>
+</nav>
+
+<main id="app">
+
+  <!-- لوحة التحكم -->
+  <section class="view active" id="view-dashboard">
+    <div class="sample-banner" id="sample-banner" hidden>
+      <span>دي بيانات تجريبية عشان تشوف النظام شغال. امسحها وابدأ ببياناتك الحقيقية.</span>
+      <button class="btn small danger" id="btn-clear-sample" type="button">مسح البيانات التجريبية</button>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h2>صيانة مستحقة قريبًا</h2></div>
+        <div id="dash-maintenance" class="list"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>آخر الطلبات</h2></div>
+        <div id="dash-orders" class="list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- العملاء -->
+  <section class="view" id="view-customers">
+    <div class="toolbar">
+      <input type="search" id="customer-search" placeholder="ابحث بالاسم أو التليفون أو العنوان" aria-label="بحث العملاء" />
+      <button class="btn primary" id="btn-add-customer" type="button">+ عميل جديد</button>
+    </div>
+    <div class="card table-wrap">
+      <table id="customers-table">
+        <thead>
+          <tr><th>الاسم</th><th>التليفون</th><th>العنوان</th><th>ملاحظات</th><th class="actions-col">إجراءات</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="empty" hidden>مفيش عملاء مطابقين.</p>
+    </div>
+  </section>
+
+  <!-- الطلبات -->
+  <section class="view" id="view-orders">
+    <div class="toolbar">
+      <select id="order-filter" aria-label="فلترة الطلبات بالحالة">
+        <option value="">كل الحالات</option>
+        <option value="جديد">جديد</option>
+        <option value="جاري التنفيذ">جاري التنفيذ</option>
+        <option value="تم التسليم">تم التسليم</option>
+      </select>
+      <button class="btn primary" id="btn-add-order" type="button">+ طلب جديد</button>
+    </div>
+    <div class="card table-wrap">
+      <table id="orders-table">
+        <thead>
+          <tr>
+            <th>التاريخ</th><th>العميل</th><th>الصنف</th><th>الكمية</th>
+            <th>سعر الوحدة</th><th>الإجمالي</th><th>المدفوع</th><th>المتبقي</th>
+            <th>الحالة</th><th class="actions-col">إجراءات</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="empty" hidden>مفيش طلبات.</p>
+    </div>
+  </section>
+
+  <!-- الصيانة -->
+  <section class="view" id="view-maintenance">
+    <div class="toolbar">
+      <span class="muted small" id="maintenance-hint"></span>
+      <button class="btn primary" id="btn-add-maintenance" type="button">+ صيانة جديدة</button>
+    </div>
+    <div class="card table-wrap">
+      <table id="maintenance-table">
+        <thead>
+          <tr>
+            <th>العميل</th><th>السيريال</th><th>النوع</th>
+            <th>آخر صيانة</th><th>الصيانة الجاية</th><th>الحالة</th>
+            <th class="actions-col">إجراءات</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="empty" hidden>مفيش سجلات صيانة.</p>
+    </div>
+  </section>
+
+  <!-- المصروفات -->
+  <section class="view" id="view-expenses">
+    <div class="toolbar">
+      <span class="muted small" id="expenses-total"></span>
+      <button class="btn primary" id="btn-add-expense" type="button">+ مصروف جديد</button>
+    </div>
+    <div class="card table-wrap">
+      <table id="expenses-table">
+        <thead>
+          <tr><th>التاريخ</th><th>الوصف</th><th>النوع</th><th>المبلغ</th><th class="actions-col">إجراءات</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="empty" hidden>مفيش مصروفات مسجلة.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- نافذة النماذج -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 id="modal-title">نموذج</h2>
+      <button class="icon-btn" id="modal-close" type="button" aria-label="إغلاق">✕</button>
+    </div>
+    <form id="modal-form" novalidate>
+      <div class="form-body" id="form-body"></div>
+      <p class="form-error" id="form-error" hidden></p>
+      <div class="modal-actions">
+        <button class="btn ghost" type="button" id="modal-cancel">إلغاء</button>
+        <button class="btn primary" type="submit" id="modal-submit">حفظ</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- نسخة احتياطية -->
+<div class="modal" id="backup-modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="backup-title">
+    <div class="modal-head">
+      <h2 id="backup-title">نسخة احتياطية</h2>
+      <button class="icon-btn" id="backup-close" type="button" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="form-body">
+      <p class="muted small">البيانات محفوظة في المتصفح على الجهاز ده بس. نزّل نسخة منها لو هتفتح النظام من جهاز تاني أو عايز تحتفظ بيها.</p>
+      <button class="btn primary block" id="btn-export" type="button">تنزيل نسخة (JSON)</button>
+      <label class="btn ghost block file-btn">
+        استيراد نسخة (JSON)
+        <input type="file" id="import-file" accept="application/json,.json" hidden />
+      </label>
+      <p class="muted small" id="import-note"></p>
+      <hr />
+      <p class="muted small">مسح كل البيانات من الجهاز ده؟ مش هينفع ترجعها بعد كده.</p>
+      <button class="btn danger block" id="btn-reset-all" type="button">مسح كل البيانات</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
